@@ -1,0 +1,71 @@
+@import 'antd/dist/reset.css';
+
+html, body, #root { height: 100%; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; }
+
+/* ====== Page wrapper ====== */
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ====== Background blurred image ====== */
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("./assets/background.27990635aa519cc109aa.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(12px) brightness(0.9); /* 👈 stronger blur + darker background */
+  transform: scale(1.1);              /* enlarge slightly to hide blur edges */
+  z-index: 0;
+}
+
+/* ====== Foreground content ====== */
+.content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* ====== Form box ====== */
+.form-card {
+  width: 100%;
+  max-width: 960px;
+  background: white;  /* solid white box */
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(0,0,0,.25);
+  padding: 32px;
+}
+
+/* ====== Grid layout ====== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 40px;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  text-align: center;
+  margin-top: 24px;
+}
+
+@media (max-width: 860px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .form-grid .full {
+    grid-column: auto;
+  }
+}
