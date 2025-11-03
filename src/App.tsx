@@ -29,7 +29,6 @@ const App: React.FC = () => {
     try {
       setLoading(true);
       const url = `${API_BASE}?q=${encodeURIComponent(cityName)}&appid=${apiKey}&units=metric`;
-
       const res = await fetch(url);
       if (!res.ok) {
         throw new Error("City not found");
